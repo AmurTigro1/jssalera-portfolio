@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,6 +29,20 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <nav className="flex justify-between items-center py-2 px-2">
+        <Image 
+          src="/logo.png" 
+          alt="Logo" 
+          width={40}
+          height={40}
+        />
+        <div className="space-x-2 mr-10 ">
+          <Link href={"/"}>Home</Link>
+          <Link href={"/about"}>About</Link>
+          <Link href={"/contact"}>Contact</Link>
+          <Link href={"/users"}>Users</Link>
+        </div>
+        </nav>
         {children}
       </body>
     </html>
